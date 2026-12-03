@@ -47,7 +47,7 @@ const FAQ: { patron: RegExp; respuesta: string }[] = [
   {
     patron: /\bcorreo\b.*\b(olvid|no me acuerdo|no recuerdo|no se cual|no tengo|perdi|no puedo entrar)|\b(olvid|no me acuerdo|no recuerdo|no se cual|no tengo|perdi)\w*\b.*\bcorreo\b/,
     respuesta:
-      "Si no puede entrar al correo que registró, no se puede recuperar por internet. Vaya con su cédula a una oficina del Registro Civil o de ChileAtiende, o llame al 101.",
+      "Si no puede entrar al correo que registró, no se puede recuperar por internet. Vaya con su cédula a una oficina del Registro Civil y pida un código de activación. También puede llamar al 101.",
   },
   {
     patron: /\b(cuesta|cobran|cobra|pagar|pago|precio|gratis|vale)\b/,
@@ -61,7 +61,7 @@ const FAQ: { patron: RegExp; respuesta: string }[] = [
   {
     patron: /\b(oficina|presencial|en persona|sucursal)\b/,
     respuesta:
-      "También puede hacerlo en persona: vaya con su cédula a una oficina del Registro Civil o a una sucursal de ChileAtiende.",
+      "Puede hacerlo en persona: vaya con su cédula a una oficina del Registro Civil y pida un código de activación de ClaveÚnica. En «Sacar mi ClaveÚnica» le enseño a buscar la oficina más cercana.",
   },
   {
     patron: /\b(vencid[ao]|caducad[ao]|carnet viejo|cedula vieja)\b/,

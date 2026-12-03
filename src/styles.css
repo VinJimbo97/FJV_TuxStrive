@@ -447,10 +447,15 @@ button {
 .captura img {
   display: block;
   width: 100%;
-  max-height: 60vh;
+  max-height: 45vh;
   object-fit: contain;
   border-radius: 0.4rem;
   background: rgb(0 0 0 / 0.04);
+}
+
+.captura a {
+  display: block;
+  border-radius: 0.4rem;
 }
 
 .captura-pendiente {

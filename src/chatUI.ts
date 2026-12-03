@@ -361,7 +361,10 @@ export class ChatUI {
         figura.remove(); // en la demo no se muestra un recuadro vacío
       }
     };
-    figura.append(img);
+    // Como en las apps de mensajería: al tocar la imagen se ve en grande.
+    figura.append(
+      el("a", { href: src, target: "_blank", rel: "noopener", attrs: { "aria-label": `Ver la imagen en grande: ${alt}` } }, img),
+    );
     return figura;
   }
 

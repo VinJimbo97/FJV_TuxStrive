@@ -1,70 +1,71 @@
 {
   "id": "sacar",
   "titulo": "Sacar mi ClaveÚnica",
-  "bienvenida": "Muy bien. La ClaveÚnica se puede sacar desde el celular, con una videollamada con el Registro Civil. Es gratis. Yo le voy a ir diciendo qué hacer, un paso a la vez. Nunca le voy a pedir su clave.",
+  "bienvenida": "Muy bien. Para sacar su ClaveÚnica por primera vez, lo más simple es ir con su cédula a una oficina del Registro Civil: ahí le dan un código de activación, y después la activa desde el celular. Es gratis. Yo le voy a ir diciendo qué hacer, un paso a la vez. Nunca le voy a pedir su clave.",
   "requisitos": [
     "Cédula de identidad vigente y en buen estado",
-    "Un correo electrónico que pueda revisar",
-    "Un celular con cámara y micrófono"
+    "Un correo electrónico personal que pueda revisar",
+    "Este celular, para buscar la oficina y después activar la clave"
   ],
   "inicio": "s0",
   "pasos": [
     {
       "id": "s0",
       "titulo": "Antes de empezar",
-      "texto": "¿Tiene a mano su cédula, su correo y el celular con cámara?",
+      "texto": "¿Tiene a mano su cédula y un correo electrónico que pueda revisar?",
       "pista": "¿Tiene todo lo que se necesita?",
       "opciones": [
         { "texto": "Sí, tengo todo", "siguiente": "s1" },
         { "texto": "Me falta algo", "siguiente": "s-falta" },
-        { "texto": "Prefiero ir a una oficina", "siguiente": "s-oficina" }
+        { "texto": "Prefiero por videollamada", "siguiente": "s-video" }
       ],
       "cuentaComoPaso": false
     },
     {
       "id": "s-falta",
       "titulo": "Si le falta algo",
-      "texto": "Si no tiene correo, un familiar le puede ayudar a crear uno gratis. Si su cédula está vencida, primero debe renovarla en el Registro Civil. También puede hacer el trámite en una oficina.",
-      "pista": "Consiga lo que le falta, o vaya a una oficina.",
+      "texto": "Si no tiene correo, un familiar le puede ayudar a crear uno gratis. Si su cédula está vencida, primero debe renovarla en el Registro Civil.",
+      "pista": "Consiga lo que le falta y volvemos a empezar.",
       "opciones": [
         { "texto": "Ya tengo todo", "siguiente": "s1" },
-        { "texto": "Prefiero ir a una oficina", "siguiente": "s-oficina" },
-        { "texto": "Avisar a un familiar", "siguiente": "ayuda" }
+        { "texto": "Avisar a un familiar", "siguiente": "ayuda" },
+        { "texto": "Volver al menú", "siguiente": "menu" }
       ],
       "cuentaComoPaso": false
     },
     {
-      "id": "s-oficina",
-      "titulo": "Ir a una oficina",
-      "texto": "Vaya con su cédula a una oficina del Registro Civil o a una sucursal de ChileAtiende. Ahí le entregan su código de activación. Cuando lo tenga, vuelva aquí y le ayudo a activarla.",
-      "pista": "Vaya con su cédula a una oficina.",
+      "id": "s-video",
+      "titulo": "Por videollamada",
+      "texto": "También se puede sacar sin ir a la oficina: en la página del Registro Civil se agenda una videollamada, ahí muestra su cédula y después le llega el código de activación por correo. Cuando tenga el código, vuelva aquí y le ayudo a activarla.",
+      "pista": "Agende la videollamada en el Registro Civil y vuelva con el código.",
+      "enlace": "https://www.registrocivil.cl",
       "opciones": [
-        { "texto": "Ya tengo el código", "siguiente": "s7" },
+        { "texto": "Ya tengo el código", "siguiente": "s6" },
+        { "texto": "Mejor voy a una oficina", "siguiente": "s1" },
         { "texto": "Volver al menú", "siguiente": "menu" }
       ],
       "cuentaComoPaso": false
     },
     {
       "id": "s1",
-      "titulo": "Entrar al sitio",
-      "texto": "Toque el enlace de abajo. Se va a abrir la página oficial del Registro Civil. Busque «Obtener ClaveÚnica» y toque «Iniciar trámite».",
-      "pista": "¿Qué página había que abrir? Aquí está el enlace por si lo necesita.",
-      "enlace": "https://www.registrocivil.cl",
-      "imagen": "/capturas/sacar-1.png",
-      "imagenAlt": "Página del Registro Civil con el botón «Iniciar trámite» para obtener la ClaveÚnica",
+      "titulo": "Buscar una oficina",
+      "texto": "Toque el enlace de abajo. Se abre la página del Registro Civil. Baje hasta donde dice «Nuestras oficinas» y «Busca tu oficina». Cuando lo vea, vuelva aquí y toque «Listo».",
+      "pista": "¿Qué página había que abrir para buscar la oficina? Aquí está el enlace.",
+      "enlace": "https://www.registrocivil.cl/principal/paginas-frecuentes/nuestras-oficinas",
+      "imagen": "/capturas/oficinas-1.jpg",
+      "imagenAlt": "Página del Registro Civil con la sección Nuestras oficinas y el buscador Busca tu oficina",
       "opciones": [
         { "texto": "Listo", "siguiente": "s2" },
-        { "texto": "No lo encuentro", "siguiente": "ayuda" }
+        { "texto": "No se abrió", "siguiente": "ayuda" }
       ]
     },
     {
       "id": "s2",
-      "titulo": "Llenar sus datos",
-      "texto": "En la página, escriba su RUN, el número de documento (está en su cédula), su correo y su celular. Después toque «Ingresar solicitud».",
-      "pista": "¿Qué datos pedía la página? Uno de ellos está en su cédula.",
-      "alerta": "Estos datos van solo en la página oficial, no aquí en el chat.",
-      "imagen": "/capturas/sacar-2.png",
-      "imagenAlt": "Formulario con los recuadros RUN, número de documento, correo y celular",
+      "titulo": "Elegir su región",
+      "texto": "Toque el recuadro «Seleccione region». Se abre una lista: busque su región, por ejemplo «Metropolitana», y tóquela.",
+      "pista": "¿Qué se elegía primero en el buscador?",
+      "imagen": "/capturas/oficinas-2-region.jpg",
+      "imagenAlt": "Lista de regiones de Chile para elegir, con Metropolitana marcada",
       "opciones": [
         { "texto": "Listo", "siguiente": "s3" },
         { "texto": "No me resultó", "siguiente": "ayuda" }
@@ -72,11 +73,11 @@
     },
     {
       "id": "s3",
-      "titulo": "Elegir día y hora",
-      "texto": "Elija un día y una hora para la videollamada y toque «Agendar». Escoja un momento tranquilo, con buena luz y con su cédula a mano.",
-      "pista": "¿Qué había que elegir ahora?",
-      "imagen": "/capturas/sacar-3.png",
-      "imagenAlt": "Calendario para elegir el día y la hora de la videollamada",
+      "titulo": "Elegir la oficina",
+      "texto": "Ahora toque «Seleccione oficina» y elija la que quede más cerca de su casa, normalmente la de su comuna. Después toque el botón azul «Buscar».",
+      "pista": "¿Qué se elegía después de la región, y qué botón había que tocar?",
+      "imagen": "/capturas/oficinas-3-oficina.jpg",
+      "imagenAlt": "Lista de oficinas del Registro Civil de la región, como Alameda, Buin, Cerrillos y Colina",
       "opciones": [
         { "texto": "Listo", "siguiente": "s4" },
         { "texto": "No me resultó", "siguiente": "ayuda" }
@@ -84,85 +85,88 @@
     },
     {
       "id": "s4",
-      "titulo": "Revisar el correo",
-      "texto": "Abra su correo. Le llegó un mensaje con la confirmación y el enlace de la videollamada. Si no lo ve, revise la carpeta «spam».",
-      "pista": "¿Dónde llegaba el enlace de la videollamada?",
+      "titulo": "Ver dirección y horario",
+      "texto": "Abajo aparece la oficina con su dirección y su horario, por ejemplo «Lunes a Viernes 08:30 a 14:00 hrs.». Anote la dirección y el horario. Si toca «Ver Mapa» le muestra dónde queda; si el mapa no carga, guíese por la dirección.",
+      "pista": "¿Qué dos datos de la oficina había que anotar?",
+      "imagen": "/capturas/oficinas-4-resultado.jpg",
+      "imagenAlt": "Resultado de la búsqueda: oficina Macul, con dirección, horario de lunes a viernes de 08:30 a 14:00 y el enlace Ver Mapa",
       "opciones": [
-        { "texto": "Listo, lo encontré", "siguiente": "s5" },
-        { "texto": "No me llegó", "siguiente": "s4-ayuda" }
+        { "texto": "Listo, lo anoté", "siguiente": "s5" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
       ]
     },
     {
-      "id": "s4-ayuda",
-      "titulo": "Si no llegó el correo",
-      "texto": "Espere unos minutos y revise la carpeta «spam». Si no llega, puede que el correo se haya escrito mal. En ese caso, llame al 101.",
-      "pista": "Revise spam y espere un poco.",
-      "opciones": [
-        { "texto": "Ya llegó", "siguiente": "s5" },
-        { "texto": "Necesito ayuda", "siguiente": "ayuda" }
-      ],
-      "cuentaComoPaso": false
-    },
-    {
       "id": "s5",
-      "titulo": "La videollamada",
-      "texto": "El día de la cita, a la hora indicada, toque el enlace del correo. Cuando se lo pidan, muestre su cédula a la cámara. Dura de 10 a 15 minutos.",
-      "pista": "¿Qué tenía que mostrar en la videollamada?",
-      "alerta": "Este trámite es gratis. Nadie le puede cobrar por la videollamada.",
+      "titulo": "Ir a la oficina",
+      "texto": "Vaya a la oficina en ese horario, con su cédula de identidad. Pida un «código de activación de ClaveÚnica». Guarde bien el papel con el código.",
+      "pista": "¿Qué tenía que llevar y qué tenía que pedir en la oficina?",
+      "alerta": "Es gratis. El código de activación es solo para usted: no lo comparta con nadie, ni aquí en el chat.",
       "opciones": [
-        { "texto": "Ya hice la videollamada", "siguiente": "s6" },
-        { "texto": "Todavía no es el día", "siguiente": "s-esperar" }
+        { "texto": "Ya tengo el código", "siguiente": "s6" },
+        { "texto": "Todavía no voy", "siguiente": "s-esperar" }
       ]
     },
     {
       "id": "s-esperar",
-      "titulo": "Mientras llega el día",
-      "texto": "No hay problema. Cuando sea el día de su cita, vuelva a abrir CoMa y toque «Seguir donde quedé». Yo le guardo este paso.",
-      "pista": "Vuelva el día de su cita.",
+      "titulo": "Mientras va a la oficina",
+      "texto": "No hay problema. Cuando vuelva de la oficina con su código, abra CoMa y toque «Seguir donde quedé». Yo le guardo este paso.",
+      "pista": "Vuelva cuando tenga el código.",
       "opciones": [
-        { "texto": "Ya hice la videollamada", "siguiente": "s6" },
+        { "texto": "Ya tengo el código", "siguiente": "s6" },
         { "texto": "Volver al menú", "siguiente": "menu" }
       ],
       "cuentaComoPaso": false
     },
     {
       "id": "s6",
-      "titulo": "Esperar el código",
-      "texto": "Después de la videollamada le llega un correo con su código de activación. Búsquelo en su correo y revise también la carpeta «spam».",
-      "pista": "¿Qué le llegaba por correo después de la videollamada?",
-      "alerta": "El código de activación es solo para usted. No lo comparta con nadie, ni aquí en el chat.",
+      "titulo": "Entrar a activar",
+      "texto": "Toque el enlace de abajo. Se abre la página «ACTIVA Tu ClaveÚnica». En el recuadro «RUN», escriba su RUT sin puntos y con guion, y toque «Continuar».",
+      "pista": "¿Qué página se abría para activarla, y qué se escribía primero?",
+      "enlace": "https://claveunica.gob.cl/activar",
+      "imagen": "/capturas/activar-1.jpg",
+      "imagenAlt": "Página ACTIVA Tu ClaveÚnica, paso 1 de 4, con el recuadro RUN y el botón Continuar",
+      "alerta": "Su RUT va solo en la página oficial, no aquí en el chat.",
       "opciones": [
-        { "texto": "Ya tengo el código", "siguiente": "s7" },
-        { "texto": "No me llegó", "siguiente": "s6-ayuda" }
+        { "texto": "Listo", "siguiente": "s7" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
       ]
     },
     {
-      "id": "s6-ayuda",
-      "titulo": "Si no llegó el código",
-      "texto": "El código puede tardar un poco. Revise la carpeta «spam». Si no llega, llame al 101.",
-      "pista": "Revise spam y espere un poco.",
+      "id": "s7",
+      "titulo": "Número de su cédula",
+      "texto": "Ahora escriba el «Número de serie o Número de documento» de su cédula: según el modelo, al frente dice «Número documento» o atrás dice «N° de Serie». Toque «Continuar».",
+      "pista": "¿Qué número de la cédula pedía ahora?",
+      "imagen": "/capturas/activar-2.jpg",
+      "imagenAlt": "Página ACTIVA Tu ClaveÚnica, paso 2 de 4, con los recuadros RUN y Número de serie o Número de documento",
       "opciones": [
-        { "texto": "Ya llegó", "siguiente": "s7" },
+        { "texto": "Listo", "siguiente": "s8" },
+        { "texto": "No encuentro el número", "siguiente": "s7-ayuda" }
+      ]
+    },
+    {
+      "id": "s7-ayuda",
+      "titulo": "Si no encuentra el número",
+      "texto": "Mire su cédula con buena luz. En la cédula nueva está al frente, a la derecha, donde dice «Número documento». En la antigua está atrás, donde dice «N° de Serie». Escriba solo ese número.",
+      "pista": "Busque «Número documento» al frente o «N° de Serie» atrás.",
+      "opciones": [
+        { "texto": "Ya lo encontré", "siguiente": "s8" },
         { "texto": "Necesito ayuda", "siguiente": "ayuda" }
       ],
       "cuentaComoPaso": false
     },
     {
-      "id": "s7",
-      "titulo": "Activar la ClaveÚnica",
-      "texto": "Toque el enlace de abajo. Se abre la página oficial para activar la ClaveÚnica. Escriba ahí su RUT y su código de activación.",
-      "pista": "¿Qué página había que abrir para activarla? Aquí está el enlace.",
-      "enlace": "https://claveunica.gob.cl/activar",
-      "imagen": "/capturas/activar-1.png",
-      "imagenAlt": "Página para activar la ClaveÚnica, con recuadros para el RUT y el código de activación",
-      "alerta": "Su RUT y su código van solo en la página oficial.",
+      "id": "s8",
+      "titulo": "Escribir el código",
+      "texto": "Después la página le va a pedir el código de activación que le dieron en la oficina. Escríbalo tal como aparece en el papel y toque «Continuar».",
+      "pista": "¿Qué código había que escribir ahora?",
+      "alerta": "El código va solo en la página oficial.",
       "opciones": [
-        { "texto": "Listo", "siguiente": "s8" },
+        { "texto": "Listo", "siguiente": "s9" },
         { "texto": "No me resultó", "siguiente": "ayuda" }
       ]
     },
     {
-      "id": "s8",
+      "id": "s9",
       "titulo": "Crear su clave",
       "texto": "Cree su clave: debe tener mayúsculas, minúsculas, números y un símbolo, como @ o #. Escríbala dos veces y guarde. Anótela en un lugar seguro de su casa.",
       "pista": "¿Qué tenía que llevar la clave?",

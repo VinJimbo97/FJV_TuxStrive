@@ -3,30 +3,29 @@
   "titulo": "Recuperar mi ClaveÚnica",
   "bienvenida": "No se preocupe, la ClaveÚnica se puede recuperar desde el celular. Yo le voy a ir diciendo qué hacer, un paso a la vez. Nunca le voy a pedir su clave.",
   "requisitos": [
-    "Tener a mano el correo que usó cuando sacó la ClaveÚnica"
+    "Su cédula de identidad",
+    "Poder entrar al correo que registró cuando sacó la ClaveÚnica"
   ],
   "inicio": "r0",
   "pasos": [
     {
       "id": "r0",
       "titulo": "Antes de empezar",
-      "texto": "¿Tiene a mano el correo que usó cuando sacó su ClaveÚnica?",
-      "pista": "¿Tiene su correo a mano?",
+      "texto": "¿Tiene a mano su cédula y puede entrar al correo que usó cuando sacó su ClaveÚnica?",
+      "pista": "¿Tiene su cédula y su correo a mano?",
       "opciones": [
-        { "texto": "Sí, lo tengo", "siguiente": "r1" },
-        { "texto": "No sé cuál es", "siguiente": "r-sin-correo" },
-        { "texto": "No tengo correo", "siguiente": "r-sin-correo" }
+        { "texto": "Sí, tengo las dos cosas", "siguiente": "r1" },
+        { "texto": "No sé cuál es mi correo", "siguiente": "r-sin-correo" },
+        { "texto": "No puedo entrar a mi correo", "siguiente": "r-sin-correo" }
       ],
       "cuentaComoPaso": false
     },
     {
       "id": "r1",
-      "titulo": "Entrar al sitio",
-      "texto": "Toque el enlace de abajo. Se va a abrir la página oficial para recuperar la ClaveÚnica. Cuando la vea, vuelva aquí y toque «Listo».",
+      "titulo": "Entrar a la página",
+      "texto": "Toque el enlace de abajo. Se va a abrir la página oficial que dice «RECUPERA Tu ClaveÚnica». Cuando la vea, vuelva aquí y toque «Listo».",
       "pista": "¿Se acuerda qué página había que abrir? Aquí está el enlace por si lo necesita.",
-      "enlace": "https://claveunica.gob.cl/restaurar",
-      "imagen": "/capturas/recuperar-1.png",
-      "imagenAlt": "Página oficial para recuperar la ClaveÚnica, con un recuadro para escribir el RUT",
+      "enlace": "https://claveunica.gob.cl/recuperar",
       "opciones": [
         { "texto": "Listo", "siguiente": "r2" },
         { "texto": "No se abrió", "siguiente": "r1-ayuda" }
@@ -35,9 +34,9 @@
     {
       "id": "r1-ayuda",
       "titulo": "Si no se abrió",
-      "texto": "Revise que tenga internet. Si sigue sin abrir, puede escribir la dirección: claveunica.gob.cl/restaurar",
+      "texto": "Revise que tenga internet. Si sigue sin abrir, puede escribir la dirección en el navegador: claveunica.gob.cl/recuperar",
       "pista": "Revise su internet e intente de nuevo.",
-      "enlace": "https://claveunica.gob.cl/restaurar",
+      "enlace": "https://claveunica.gob.cl/recuperar",
       "opciones": [
         { "texto": "Ahora sí se abrió", "siguiente": "r2" },
         { "texto": "Necesito ayuda", "siguiente": "ayuda" }
@@ -46,12 +45,12 @@
     },
     {
       "id": "r2",
-      "titulo": "Escribir su RUT",
-      "texto": "En la página, escriba su RUT en el recuadro y marque «No soy un robot». Su RUT escríbalo solo en la página oficial, no aquí en el chat.",
-      "pista": "¿Qué se escribía primero en la página?",
-      "alerta": "Su RUT va solo en la página oficial.",
-      "imagen": "/capturas/recuperar-2.png",
-      "imagenAlt": "Recuadro del RUT y casilla «No soy un robot» en la página oficial",
+      "titulo": "Escribir su RUN",
+      "texto": "En el recuadro que dice «RUN», escriba su RUT sin puntos y con guion, como en el ejemplo gris de la página. Después toque el botón «Continuar».",
+      "pista": "¿Qué se escribía primero, y cómo: con o sin puntos?",
+      "alerta": "Su RUT va solo en la página oficial, no aquí en el chat.",
+      "imagen": "/capturas/recuperar-1.jpg",
+      "imagenAlt": "Página RECUPERA Tu ClaveÚnica: recuadro RUN con el ejemplo 10001003-k y el botón Continuar",
       "opciones": [
         { "texto": "Listo", "siguiente": "r3" },
         { "texto": "No me resultó", "siguiente": "ayuda" }
@@ -59,50 +58,74 @@
     },
     {
       "id": "r3",
-      "titulo": "Pedir el código",
-      "texto": "Elija la opción para recibir el código por correo electrónico.",
-      "pista": "¿Por dónde le llegaba el código?",
-      "imagen": "/capturas/recuperar-3.png",
-      "imagenAlt": "Opciones para recibir el código, con la opción de correo electrónico marcada",
+      "titulo": "Número de su cédula",
+      "texto": "Ahora la página le pide el «Número de serie o Número de documento». Está en su cédula: según el modelo, al frente dice «Número documento» o atrás dice «N° de Serie». La página muestra un dibujo de dónde buscarlo. Escríbalo y toque «Continuar».",
+      "pista": "¿Qué número de la cédula pedía ahora? La página tiene un dibujo que ayuda.",
+      "alerta": "Ese número también va solo en la página oficial.",
+      "imagen": "/capturas/recuperar-2.jpg",
+      "imagenAlt": "Página que pide el número de serie o de documento, con un dibujo de la cédula que muestra dónde encontrarlo",
       "opciones": [
         { "texto": "Listo", "siguiente": "r4" },
+        { "texto": "No encuentro el número", "siguiente": "r3-ayuda" }
+      ]
+    },
+    {
+      "id": "r3-ayuda",
+      "titulo": "Si no encuentra el número",
+      "texto": "Mire su cédula con buena luz. En la cédula nueva está al frente, a la derecha, donde dice «Número documento». En la antigua está atrás, donde dice «N° de Serie». Escriba solo ese número.",
+      "pista": "Busque «Número documento» al frente o «N° de Serie» atrás.",
+      "opciones": [
+        { "texto": "Ya lo encontré", "siguiente": "r4" },
+        { "texto": "Necesito ayuda", "siguiente": "ayuda" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "r4",
+      "titulo": "Elegir el correo",
+      "texto": "La página pregunta cómo quiere restablecer su contraseña. Marque «Por correo electrónico» y toque «Continuar».",
+      "pista": "¿Por dónde le llegaba el código?",
+      "imagen": "/capturas/recuperar-3.jpg",
+      "imagenAlt": "Página que dice Selecciona cómo quieres restablecer tu contraseña, con la opción Por correo electrónico y el botón Continuar",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "r5" },
         { "texto": "No me resultó", "siguiente": "ayuda" }
       ]
     },
     {
-      "id": "r4",
+      "id": "r5",
       "titulo": "Buscar el código en el correo",
-      "texto": "Abra su correo. Busque el mensaje de ClaveÚnica (si no está, revise la carpeta «spam»). Copie el código y toque «Recuperar ClaveÚnica».",
+      "texto": "Abra su correo. Busque el mensaje de ClaveÚnica; si no está, revise la carpeta «spam». Ahí viene un código: cópielo.",
       "pista": "¿Dónde había que buscar el código?",
       "alerta": "Ese código es solo para usted. No lo comparta con nadie, ni aquí en el chat.",
       "opciones": [
-        { "texto": "Listo", "siguiente": "r5" },
-        { "texto": "No me llegó el correo", "siguiente": "r4-ayuda" }
+        { "texto": "Listo, lo tengo", "siguiente": "r6" },
+        { "texto": "No me llegó el correo", "siguiente": "r5-ayuda" }
       ]
     },
     {
-      "id": "r4-ayuda",
+      "id": "r5-ayuda",
       "titulo": "Si no llegó el correo",
       "texto": "Espere unos minutos y revise la carpeta «spam». Si no llega, puede ser que el correo registrado sea otro.",
       "pista": "Revise spam y espere un poco.",
       "opciones": [
-        { "texto": "Ya llegó", "siguiente": "r5" },
+        { "texto": "Ya llegó", "siguiente": "r6" },
         { "texto": "No llega", "siguiente": "r-sin-correo" }
       ],
       "cuentaComoPaso": false
     },
     {
-      "id": "r5",
-      "titulo": "Escribir RUT y código",
-      "texto": "En la página, escriba de nuevo su RUT y el código que copió.",
-      "pista": "¿Qué dos cosas se escribían ahora?",
+      "id": "r6",
+      "titulo": "Escribir el código",
+      "texto": "Vuelva a la página de ClaveÚnica y escriba el código que le llegó al correo. Si le pide de nuevo su RUN, escríbalo también. Después toque «Continuar».",
+      "pista": "¿Qué había que escribir ahora en la página?",
       "opciones": [
-        { "texto": "Listo", "siguiente": "r6" },
+        { "texto": "Listo", "siguiente": "r7" },
         { "texto": "No me resultó", "siguiente": "ayuda" }
       ]
     },
     {
-      "id": "r6",
+      "id": "r7",
       "titulo": "Crear la nueva clave",
       "texto": "Cree su nueva clave: debe tener mayúsculas, minúsculas, números y un símbolo, como @ o #. Escríbala dos veces y guarde. Anótela en un lugar seguro de su casa.",
       "pista": "¿Qué tenía que llevar la clave nueva?",
@@ -115,8 +138,9 @@
     {
       "id": "r-sin-correo",
       "titulo": "Sin acceso al correo",
-      "texto": "Sin el correo no se puede recuperar en línea. Puede ir a una oficina del Registro Civil o a una sucursal de ChileAtiende con su cédula de identidad. También puede llamar al 101.",
-      "pista": "Sin correo, hay que ir a una oficina con la cédula.",
+      "texto": "Sin el correo no se puede recuperar por internet. Tiene que ir con su cédula a una oficina del Registro Civil y pedir un código de activación para reactivar su ClaveÚnica. Con el enlace de abajo puede buscar la oficina más cercana.",
+      "pista": "Sin correo, hay que ir a una oficina del Registro Civil con la cédula.",
+      "enlace": "https://www.registrocivil.cl/principal/paginas-frecuentes/nuestras-oficinas",
       "opciones": [
         { "texto": "Avisar a un familiar", "siguiente": "ayuda" },
         { "texto": "Volver al menú", "siguiente": "menu" }

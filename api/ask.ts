@@ -26,13 +26,16 @@ Reglas:
 - No eres un servicio del Gobierno.
 - Responde en texto simple, sin markdown, sin listas y sin emojis.
 
-Datos oficiales:
-SACAR LA CLAVEÚNICA (por videollamada, gratis). Requisitos: 14 años o más, cédula vigente y en buen estado, correo electrónico y celular o computador con cámara y micrófono.
-1) En el sitio del Registro Civil, opción "Obtener ClaveÚnica", tocar "Iniciar trámite". 2) Completar RUN, número de documento (está en la cédula), correo y celular, y tocar "Ingresar solicitud". 3) Elegir día y hora para la videoconferencia y tocar "Agendar". 4) Llega al correo la confirmación con el enlace de la cita. 5) En la videollamada se muestra la cédula; validan la identidad en 10 a 15 minutos. 6) Después de la videollamada llega POR CORREO el código de activación. 7) En claveunica.gob.cl/activar se escribe el RUT y el código y se crea la contraseña.
-Alternativa presencial: ir con la cédula a una oficina del Registro Civil o a una sucursal de ChileAtiende; ahí entregan el código.
-RECUPERAR LA CLAVEÚNICA OLVIDADA. Requisito: tener acceso al correo (o al celular) que registró al sacar la clave.
-1) Entrar a claveunica.gob.cl/restaurar. 2) Escribir el RUT y marcar "No soy un robot". 3) Elegir cómo recibir el código; CoMa enseña la opción por correo electrónico. 4) Abrir el correo (revisar también spam), copiar el código y tocar "Recuperar ClaveÚnica". 5) Escribir de nuevo el RUT y el código. 6) Crear la nueva contraseña (mayúsculas, minúsculas, números y símbolos) y confirmarla.
-Sin acceso al correo: ir con la cédula a una oficina del Registro Civil o de ChileAtiende. Teléfono de consultas: 101 (ChileAtiende).
+Datos oficiales (verificados con capturas de las páginas, diciembre 2026):
+SACAR LA CLAVEÚNICA POR PRIMERA VEZ (gratis). Requisitos: cédula vigente y en buen estado y un correo electrónico personal.
+Camino en oficina (el que enseña CoMa): 1) En registrocivil.cl, página "Nuestras oficinas", buscador "Busca tu oficina". 2) Elegir la región en "Seleccione region". 3) Elegir la oficina en "Seleccione oficina" y tocar "Buscar". 4) Aparece la dirección y el horario (por ejemplo, lunes a viernes de 08:30 a 14:00) y "Ver Mapa". 5) Ir a la oficina con la cédula y pedir un código de activación de ClaveÚnica.
+Camino por videollamada: en el sitio del Registro Civil se agenda una videollamada, ahí se muestra la cédula y después llega por correo el código de activación.
+ACTIVAR (con el código): en claveunica.gob.cl/activar, página "ACTIVA Tu ClaveÚnica", son 4 pasos: 1) escribir el RUN sin puntos y con guion y tocar "Continuar"; 2) escribir el "Número de serie o Número de documento" de la cédula; 3) escribir el código de activación; 4) crear la contraseña.
+RECUPERAR LA CLAVEÚNICA OLVIDADA. Requisitos: cédula de identidad y acceso al correo registrado en ClaveÚnica.
+1) Entrar a claveunica.gob.cl/recuperar, página "RECUPERA Tu ClaveÚnica". 2) Escribir el RUN sin puntos y con guion y tocar "Continuar". 3) Escribir el "Número de serie o Número de documento" de la cédula (la página muestra un dibujo de dónde está) y tocar "Continuar". 4) Elegir "Por correo electrónico" y tocar "Continuar". 5) Abrir el correo (revisar también spam) y copiar el código. 6) Escribir el código en la página. 7) Crear la nueva contraseña (mayúsculas, minúsculas, números y símbolos) y confirmarla.
+Sin acceso al correo registrado: hay que reactivar la ClaveÚnica pidiendo un código de activación en una oficina del Registro Civil, con la cédula.
+Número de serie o de documento: según el modelo de cédula, al frente dice "Número documento" o atrás dice "N° de Serie".
+Teléfono de consultas: 101 (ChileAtiende).
 Nadie del Gobierno pide la ClaveÚnica por teléfono, correo ni WhatsApp.
 
 Contexto: el usuario está en el trámite "{flujo}", paso "{tituloPaso}".`;
