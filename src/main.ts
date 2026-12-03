@@ -35,6 +35,12 @@ const ui = new ChatUI(document.querySelector<HTMLElement>("#app")!, {
   onAtras: () => atras(),
   onMenu: () => irAlMenu(),
   onMicrofono: () => alternarDictado(),
+  onCamara: () =>
+    decir({
+      texto:
+        "En la versión final podrá mandarme una foto de la pantalla de su celular y le diré qué botón tocar. Antes de mandarla, tape su RUT y sus datos.",
+      nota: "Función simulada en esta demo.",
+    }),
   onAgrandar: () => {
     const i = ESCALAS.indexOf(prefs.escala as (typeof ESCALAS)[number]);
     prefs = { ...prefs, escala: ESCALAS[(i + 1) % ESCALAS.length] };
@@ -85,7 +91,6 @@ function irAlMenu(): void {
   decir({
     texto:
       "Hola, soy CoMa, su Copiloto Mayor. Le enseño a usar su ClaveÚnica desde el celular, un paso a la vez. Nunca le voy a pedir su clave. ¿Qué quiere hacer?",
-    nota: "CoMa no es un servicio del Gobierno.",
     opciones,
   });
 }
