@@ -1,4 +1,4 @@
-﻿// Arranque de CoMa: menú inicial y conexión entre el motor de pasos, la interfaz, la guardia, la voz y la IA.
+// Arranque de CoMa: menú inicial y conexión entre el motor de pasos, la interfaz, la guardia, la voz y la IA.
 import "./styles.css";
 import { preguntarIA } from "./aiClient";
 import { ChatUI, type BotonOpcion, type MensajeBot } from "./chatUI";
@@ -7,13 +7,10 @@ import { AVISO_GUARDIA, revisar } from "./guard";
 import { interpretar, interpretarMenu } from "./intent";
 import {
   borrarProgreso,
-  ESCALAS,
   guardarAyudasGuiado,
-  guardarPrefs,
   guardarProgreso,
   guardarRespuesta,
   leerAyudasGuiado,
-  leerPrefs,
   leerProgreso,
   leerRespuesta,
 } from "./storage";
@@ -27,7 +24,6 @@ let motor: Motor | null = null;
 let opcionesActuales: BotonOpcion[] = [];
 let ultimoMensaje: MensajeBot | null = null;
 let detenerDictado: (() => void) | null = null;
-let prefs = leerPrefs();
 
 const ui = new ChatUI(document.querySelector<HTMLElement>("#app")!, {
   onEnviar: (texto) => void manejarTexto(texto),
@@ -41,27 +37,13 @@ const ui = new ChatUI(document.querySelector<HTMLElement>("#app")!, {
         "En la versión final podrá mandarme una foto de la pantalla de su celular y le diré qué botón tocar. Antes de mandarla, tape su RUT y sus datos.",
       nota: "Función simulada en esta demo.",
     }),
-  onAgrandar: () => {
-    const i = ESCALAS.indexOf(prefs.escala as (typeof ESCALAS)[number]);
-    prefs = { ...prefs, escala: ESCALAS[(i + 1) % ESCALAS.length] };
-    aplicarPrefs();
-  },
-  onContraste: () => {
-    prefs = { ...prefs, altoContraste: !prefs.altoContraste };
-    aplicarPrefs();
-  },
-  onAvisarFamiliar: () =>
-    decir({
-      texto: "Listo. Le avisé a su familiar que necesita ayuda con la ClaveÚnica.",
-      nota: "Esto es una simulación: en la versión final, su familiar recibiría un mensaje.",
-      tono: "exito",
-    }),
 });
 
-function aplicarPrefs(): void {
-  ui.setPrefs(prefs.escala, prefs.altoContraste);
-  guardarPrefs(prefs);
-}
+// Tamaño de letra y alto contraste vienen de la configuración del celular, como en las apps de mensajería:
+// el texto usa unidades relativas (crece con el tamaño de fuente de Android) y el contraste sigue a prefers-contrast.
+const contrasteSistema = window.matchMedia("(prefers-contrast: more)");
+ui.setAltoContraste(contrasteSistema.matches);
+contrasteSistema.addEventListener("change", (e) => ui.setAltoContraste(e.matches));
 
 /** Muestra un mensaje del bot. Si trae opciones, pasan a ser las opciones activas. */
 function decir(m: MensajeBot): HTMLElement {
@@ -71,6 +53,30 @@ function decir(m: MensajeBot): HTMLElement {
     ultimoMensaje = m;
   }
   return burbuja;
+}
+
+// ---------- Ayuda (mensaje del chat con botones que nunca se desactivan) ----------
+
+function mostrarAyuda(alInicio = false): void {
+  decir({
+    texto: alInicio
+      ? "Si en algún momento necesita ayuda de una persona, toque una de estas opciones. También puede escribir «ayuda» cuando quiera."
+      : "¿Necesita ayuda de una persona? Elija una opción. Después puede seguir donde quedó.",
+    permanentes: [
+      { emoji: "📞", texto: "Llamar al 101 (ChileAtiende)", href: "tel:101" },
+      { emoji: "🏢", texto: "Oficinas del Registro Civil", href: "https://www.registrocivil.cl", externo: true },
+      { emoji: "👪", texto: "Avisar a un familiar", accion: avisarFamiliar },
+    ],
+    opciones: alInicio ? undefined : opcionesParaSeguir(),
+  });
+}
+
+function avisarFamiliar(): void {
+  decir({
+    texto: "Listo. Le avisé a su familiar que necesita ayuda con la ClaveÚnica.",
+    nota: "Esto es una simulación: en la versión final, su familiar recibiría un mensaje.",
+    tono: "exito",
+  });
 }
 
 // ---------- Menú ----------
@@ -185,7 +191,7 @@ function elegir(op: Opcion): void {
       return mostrarCierre();
     case "ayuda":
       motor.sumarPista();
-      return ui.abrirAyuda();
+      return mostrarAyuda();
     case "menu":
       // No se borra el progreso: el menú ofrecerá "Seguir donde quedé" (la conversación nunca caduca).
       return irAlMenu();
@@ -288,7 +294,7 @@ async function manejarTexto(texto: string): Promise<void> {
     case "menu":
       return irAlMenu();
     case "ayuda":
-      return ui.abrirAyuda();
+      return mostrarAyuda();
     case "noRecuerdo":
       if (vista === "paso" && motor?.modo === "practica") return verCompleto();
       return repetir();
@@ -344,5 +350,6 @@ function alternarDictado(): void {
 
 // ---------- Arranque ----------
 
-aplicarPrefs();
+mostrarAyuda(true);
 irAlMenu();
+ui.mostrarDesdeArriba();

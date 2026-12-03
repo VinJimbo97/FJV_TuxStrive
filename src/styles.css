@@ -1,5 +1,7 @@
 /* CoMa: aspecto de app de mensajería conocida (sin logos ni marcas de terceros), con accesibilidad:
-   - Texto base de 20 px (las apps de chat usan ~16), escalable hasta el 200% con A+ (WCAG 1.4.4).
+   - Texto base de 20 px (las apps de chat usan ~16) en unidades relativas: crece con el tamaño de
+     fuente del celular, igual que en las apps de mensajería (WCAG 1.4.4).
+   - Alto contraste automático si el celular lo tiene activado (prefers-contrast: more).
    - Contraste de texto ≥ 4,5:1 en todo; texto principal y botones ≥ 7:1 (WCAG 1.4.3 / 1.4.6).
      Los grises y verdes típicos de los chats se oscurecieron lo justo para cumplir.
    - Botones de 48 px o más (WCAG 2.5.8 pide 24 px). */
@@ -259,58 +261,6 @@ button {
 .cab-estado.activo {
   color: var(--accion-texto);
   font-weight: 600;
-}
-
-/* ---------- Botones fijados (AYUDA, Letra, Contraste) ----------
-   Mismo estilo que los botones de respuesta, pero anclados bajo el encabezado. */
-
-.fijados {
-  display: flex;
-  gap: min(0.3rem, 6px);
-  padding: min(0.35rem, 7px) min(0.5rem, 10px);
-  background: var(--fondo-chat);
-  border-bottom: 1px solid rgb(0 0 0 / 0.06);
-}
-
-:root[data-contraste="alto"] .fijados {
-  border-bottom: 2px solid #ffffff;
-}
-
-.fijado {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: var(--toque);
-  padding: 0 min(0.4rem, 8px);
-  border: 2px solid var(--borde-burbuja);
-  border-radius: 0.5rem;
-  background: var(--burbuja-bot);
-  color: var(--accion-texto);
-  box-shadow: var(--sombra);
-  font-size: min(0.85rem, 19px);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.fijado-icono {
-  font-weight: 800;
-}
-
-.fijado .icono {
-  width: 1.1em;
-  height: 1.1em;
-}
-
-.fijado-ayuda {
-  letter-spacing: 0.03em;
-}
-
-.fijado[aria-pressed="true"] {
-  background: var(--accion-texto);
-  color: var(--burbuja-bot);
 }
 
 /* ---------- Conversación ---------- */
@@ -641,6 +591,11 @@ button {
   flex-direction: column;
 }
 
+.accion-emoji {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
 .accion-url {
   font-size: 0.72rem;
   font-weight: 400;
@@ -651,7 +606,7 @@ button {
   background: #f0f2f5;
 }
 
-.acciones.usado .accion:not(.accion-enlace) {
+.acciones.usado .accion:not(.accion-enlace):not(.accion-permanente) {
   color: var(--texto-suave);
   opacity: 0.6;
   cursor: default;
@@ -808,81 +763,6 @@ button {
   50% {
     box-shadow: 0 0 0 7px rgb(198 40 40 / 0.3);
   }
-}
-
-/* ---------- Panel de AYUDA ---------- */
-
-.dialogo-ayuda {
-  width: min(92vw, 560px);
-  max-height: 90dvh;
-  padding: 1.1rem 1.1rem 0.8rem;
-  border: 2px solid var(--borde-burbuja);
-  border-radius: 1rem;
-  background: var(--burbuja-bot);
-  color: var(--texto);
-  box-shadow: 0 10px 40px rgb(0 0 0 / 0.3);
-}
-
-.dialogo-ayuda::backdrop {
-  background: rgb(11 20 26 / 0.6);
-}
-
-.dialogo-ayuda h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-.dialogo-ayuda > p {
-  margin: 0 0 0.6rem;
-  color: var(--texto-suave);
-}
-
-.ayuda-opcion {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  width: 100%;
-  min-height: max(56px, 2.8rem);
-  padding: 0.4rem 0.2rem;
-  border: 0;
-  border-bottom: 1px solid rgb(0 0 0 / 0.1);
-  background: transparent;
-  color: var(--texto);
-  font-weight: 600;
-  text-align: left;
-  text-decoration: none;
-}
-
-:root[data-contraste="alto"] .ayuda-opcion {
-  border-bottom-color: #ffffff;
-}
-
-.ayuda-emoji {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 50%;
-  background: rgb(0 128 105 / 0.12);
-  flex: none;
-}
-
-.ayuda-cerrar {
-  display: block;
-  width: 100%;
-  min-height: max(var(--toque), 2.5rem);
-  margin-top: 0.8rem;
-  border: 2px solid var(--verde);
-  border-radius: 999px;
-  background: var(--verde);
-  color: var(--verde-texto);
-  font-weight: 700;
-}
-
-.dialogo-ayuda .nota {
-  margin-top: 0.7rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

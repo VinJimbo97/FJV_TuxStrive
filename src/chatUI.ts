@@ -1,5 +1,7 @@
 // Pinta la interfaz con aspecto de app de mensajería (sin logos ni marcas de terceros):
-// encabezado con AYUDA fija, burbujas con hora, botones de respuesta, notas de voz y barra de escritura.
+// encabezado, burbujas con hora, botones de respuesta, notas de voz y barra de escritura.
+// Como en un bot real de mensajería, la ayuda es un mensaje del chat (no un panel aparte),
+// y el tamaño de letra y el contraste vienen de la configuración del celular.
 // No conoce la lógica de los flujos: main.ts le dice qué mostrar.
 import { enlacePermitido } from "./flowEngine";
 import { callar, hablar, puedeDictar, puedeHablar } from "./voice";
@@ -8,6 +10,15 @@ export interface BotonOpcion {
   texto: string;
   accion: () => void;
   estilo?: "primario" | "secundario";
+}
+
+/** Botón que nunca se desactiva (llamar al 101, buscar oficina…). Es enlace si trae href. */
+export interface AccionPermanente {
+  texto: string;
+  emoji: string;
+  href?: string;
+  externo?: boolean; // se abre en otra pestaña
+  accion?: () => void;
 }
 
 export interface MensajeBot {
@@ -19,6 +30,7 @@ export interface MensajeBot {
   imagen?: { src: string; alt: string };
   nota?: string; // texto chico al final (aviso de IA, función simulada)
   tono?: "normal" | "seguridad" | "exito";
+  permanentes?: AccionPermanente[];
   opciones?: BotonOpcion[];
 }
 
@@ -29,9 +41,6 @@ export interface AccionesUI {
   onMenu: () => void;
   onMicrofono: () => void;
   onCamara: () => void;
-  onAgrandar: () => void;
-  onContraste: () => void;
-  onAvisarFamiliar: () => void;
 }
 
 // Íconos propios, dibujados simple. Todos decorativos: el nombre accesible va en el botón.
@@ -44,7 +53,6 @@ const ICONOS = {
   play: '<path d="M7 4.5v15l12.5-7.5z"/>',
   externo: '<path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
   responder: '<path d="M10 8.5V4.5L3 11.5l7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/>',
-  contraste: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2v15.6a7.8 7.8 0 0 1 0-15.6z"/>',
   candado: '<path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/>',
   ticks: '<path d="M15.6 5.3 14.4 4 7.7 11.4 4.9 8.5 3.7 9.8l4 4zm4.7 0L19.1 4l-6.7 7.4-.9-.9-1.2 1.3 2.1 2.1z"/>',
   avatar:
@@ -98,16 +106,13 @@ export class ChatUI {
   private botonPrincipal: HTMLButtonElement;
   private estado: HTMLElement;
   private botonAtras: HTMLButtonElement;
-  private botonAgrandar: HTMLButtonElement;
-  private botonContraste: HTMLButtonElement;
-  private dialogoAyuda: HTMLDialogElement;
   private grupoActivo: HTMLElement | null = null;
   private escribiendo: HTMLElement | null = null;
   private notaActiva: HTMLButtonElement | null = null;
   private escuchando = false;
 
-  constructor(raiz: HTMLElement, private acciones: AccionesUI) {
-    // ----- Encabezado (AYUDA siempre en el mismo lugar, WCAG 3.2.6) -----
+  constructor(raiz: HTMLElement, acciones: AccionesUI) {
+    // ----- Encabezado -----
     const botonVolver = el(
       "button",
       { clase: "cab-boton cab-volver", type: "button", onclick: () => acciones.onMenu(), attrs: { "aria-label": "Volver al menú" } },
@@ -120,35 +125,6 @@ export class ChatUI {
       botonVolver,
       icono("avatar", "avatar"),
       el("div", { clase: "cab-titulo" }, el("h1", { clase: "cab-nombre" }, "CoMa"), this.estado),
-    );
-
-    // ----- Botones fijados bajo el encabezado: AYUDA, letra y contraste -----
-    // Con el mismo estilo de los botones de respuesta, pero anclados: nunca se van con el scroll,
-    // así AYUDA está siempre visible y en el mismo lugar (WCAG 3.2.6).
-    this.botonAgrandar = el(
-      "button",
-      { clase: "fijado", type: "button", onclick: () => acciones.onAgrandar() },
-      el("span", { clase: "fijado-icono", attrs: { "aria-hidden": "true" } }, "A+"),
-      " Letra",
-    );
-    this.botonContraste = el(
-      "button",
-      { clase: "fijado", type: "button", onclick: () => acciones.onContraste() },
-      icono("contraste", "icono fijado-icono"),
-      " Contraste",
-    );
-    const botonAyuda = el(
-      "button",
-      { clase: "fijado fijado-ayuda", type: "button", onclick: () => this.abrirAyuda() },
-      el("span", { clase: "fijado-icono", attrs: { "aria-hidden": "true" } }, "🆘"),
-      " AYUDA",
-    );
-    const fijados = el(
-      "nav",
-      { clase: "fijados", attrs: { "aria-label": "Ayuda y ajustes de lectura" } },
-      botonAyuda,
-      this.botonAgrandar,
-      this.botonContraste,
     );
 
     // ----- Conversación: role="log" + aria-live anuncia los mensajes nuevos (WCAG 4.1.3) -----
@@ -215,9 +191,7 @@ export class ChatUI {
     });
     this.actualizarBotonPrincipal();
 
-    this.dialogoAyuda = this.crearDialogoAyuda();
-
-    raiz.append(el("div", { clase: "app" }, cabecera, fijados, this.registro, atajos, formulario), this.dialogoAyuda);
+    raiz.append(el("div", { clase: "app" }, cabecera, this.registro, atajos, formulario));
   }
 
   // ---------- Mensajes ----------
@@ -242,9 +216,9 @@ export class ChatUI {
 
     const mensaje = el("article", { clase: "mensaje entrante", attrs: { "aria-label": "Mensaje de CoMa" } }, burbuja);
 
-    // Botones bajo el mensaje: enlace oficial + respuestas.
+    // Botones bajo el mensaje: enlace oficial + botones permanentes + respuestas.
     const enlaceValido = m.enlace && enlacePermitido(m.enlace);
-    if (enlaceValido || m.opciones?.length) {
+    if (enlaceValido || m.permanentes?.length || m.opciones?.length) {
       const grupo = el("div", { clase: "acciones", attrs: { role: "group", "aria-label": "Opciones de respuesta" } });
       if (enlaceValido) {
         const url = new URL(m.enlace!);
@@ -262,6 +236,33 @@ export class ChatUI {
             sr(" (se abre en otra pestaña)"),
           ),
         );
+      }
+      for (const p of m.permanentes ?? []) {
+        const contenido = [
+          el("span", { clase: "accion-emoji", attrs: { "aria-hidden": "true" } }, p.emoji),
+          el("span", { clase: "accion-texto" }, p.texto),
+          p.externo ? sr(" (se abre en otra pestaña)") : null,
+        ];
+        if (p.href) {
+          grupo.append(
+            el(
+              "a",
+              {
+                clase: "accion accion-enlace accion-permanente",
+                href: p.href,
+                ...(p.externo ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+              },
+              ...contenido,
+            ),
+          );
+        } else {
+          const b = el("button", { clase: "accion accion-permanente", type: "button" }, ...contenido);
+          b.onclick = () => {
+            this.agregarUsuario(p.texto);
+            p.accion?.();
+          };
+          grupo.append(b);
+        }
       }
       if (m.opciones?.length) {
         this.desactivarGrupo(); // solo el último grupo de respuestas queda activo
@@ -328,13 +329,19 @@ export class ChatUI {
     this.estado.classList.remove("activo");
   }
 
+  /** Deja la conversación mostrada desde arriba (al abrir la app). */
+  mostrarDesdeArriba(): void {
+    // Dos cuadros de espera: después del desplazamiento automático de los mensajes recién pintados.
+    requestAnimationFrame(() => requestAnimationFrame(() => this.registro.scrollTo({ top: 0 })));
+  }
+
   enfocarOpciones(): void {
     this.grupoActivo?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus({ preventScroll: true });
   }
 
   private desactivarGrupo(): void {
     if (!this.grupoActivo) return;
-    this.grupoActivo.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    this.grupoActivo.querySelectorAll<HTMLButtonElement>("button:not(.accion-permanente)").forEach((b) => (b.disabled = true));
     this.grupoActivo.classList.add("usado");
     this.grupoActivo = null;
   }
@@ -428,74 +435,9 @@ export class ChatUI {
     this.botonAtras.disabled = !puede;
   }
 
-  setPrefs(escala: number, altoContraste: boolean): void {
-    const raiz = document.documentElement;
-    raiz.style.setProperty("--escala", String(escala));
-    raiz.dataset.contraste = altoContraste ? "alto" : "normal";
-    const porcentaje = Math.round(escala * 100);
-    // El nombre accesible empieza con el texto visible ("Letra", "Contraste"), WCAG 2.5.3.
-    this.botonAgrandar.setAttribute("aria-label", `Letra: agrandar. Tamaño actual ${porcentaje} por ciento`);
-    this.botonAgrandar.title = `Letra al ${porcentaje}%`;
-    this.botonContraste.setAttribute("aria-label", "Contraste alto");
-    this.botonContraste.setAttribute("aria-pressed", String(altoContraste));
-    this.botonContraste.title = altoContraste ? "Alto contraste: activado" : "Alto contraste: desactivado";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", altoContraste ? "#000000" : "#ffffff");
-  }
-
-  // ---------- Panel de AYUDA ----------
-
-  private crearDialogoAyuda(): HTMLDialogElement {
-    const cerrar = () => this.dialogoAyuda.close();
-    const opcion = (contenido: HTMLElement) => contenido;
-    const dialogo = el(
-      "dialog",
-      { clase: "dialogo-ayuda", attrs: { "aria-labelledby": "titulo-ayuda" } },
-      el("h2", { id: "titulo-ayuda" }, "¿Necesita ayuda de una persona?"),
-      el("p", {}, "Elija una opción. Siempre puede volver al chat y seguir donde quedó."),
-      opcion(
-        el(
-          "a",
-          { clase: "ayuda-opcion", href: "tel:101" },
-          el("span", { clase: "ayuda-emoji", attrs: { "aria-hidden": "true" } }, "📞"),
-          "Llamar al 101 (ChileAtiende)",
-        ),
-      ),
-      opcion(
-        el(
-          "a",
-          { clase: "ayuda-opcion", href: "https://www.registrocivil.cl", target: "_blank", rel: "noopener noreferrer" },
-          el("span", { clase: "ayuda-emoji", attrs: { "aria-hidden": "true" } }, "🏢"),
-          "Buscar una oficina del Registro Civil",
-          sr(" (se abre en otra pestaña)"),
-        ),
-      ),
-      opcion(
-        el(
-          "button",
-          {
-            clase: "ayuda-opcion",
-            type: "button",
-            onclick: () => {
-              cerrar();
-              this.acciones.onAvisarFamiliar();
-            },
-          },
-          el("span", { clase: "ayuda-emoji", attrs: { "aria-hidden": "true" } }, "👪"),
-          "Avisar a un familiar",
-        ),
-      ),
-      el("button", { clase: "ayuda-cerrar", type: "button", onclick: cerrar }, "Volver al chat"),
-      el("p", { clase: "nota" }, "CoMa no es un servicio del Gobierno. Nunca le vamos a pedir su RUT, su clave ni su código."),
-    );
-    // Tocar fuera del panel también lo cierra.
-    dialogo.addEventListener("click", (e) => {
-      if (e.target === dialogo) cerrar();
-    });
-    return dialogo;
-  }
-
-  abrirAyuda(): void {
-    callar();
-    if (!this.dialogoAyuda.open) this.dialogoAyuda.showModal();
+  /** Alto contraste según la configuración del celular (prefers-contrast), como en las apps de mensajería. */
+  setAltoContraste(activo: boolean): void {
+    document.documentElement.dataset.contraste = activo ? "alto" : "normal";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", activo ? "#000000" : "#ffffff");
   }
 }

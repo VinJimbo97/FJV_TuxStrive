@@ -1,18 +1,10 @@
-// Progreso y preferencias en localStorage.
-// Nunca se guarda lo que la persona escribe: solo en qué paso va y sus preferencias.
+// Progreso en localStorage.
+// Nunca se guarda lo que la persona escribe: solo en qué paso va.
 import type { Modo } from "./types";
 
-const CLAVE_PREFS = "coma.prefs";
 const CLAVE_PROGRESO = "coma.progreso";
 const CLAVE_RESPUESTAS = "coma.respuestas";
 const CLAVE_AYUDAS = "coma.ayudasGuiado";
-
-export const ESCALAS = [1, 1.25, 1.5, 1.75, 2] as const;
-
-export interface Prefs {
-  escala: number;
-  altoContraste: boolean;
-}
 
 export interface Progreso {
   flujoId: string;
@@ -37,16 +29,6 @@ function escribirJSON(clave: string, valor: unknown): void {
   } catch {
     // Modo privado o almacenamiento lleno: la app sigue funcionando sin guardar.
   }
-}
-
-export function leerPrefs(): Prefs {
-  const p = leerJSON<Partial<Prefs>>(CLAVE_PREFS) ?? {};
-  const escala = ESCALAS.includes(p.escala as (typeof ESCALAS)[number]) ? (p.escala as number) : 1;
-  return { escala, altoContraste: p.altoContraste === true };
-}
-
-export function guardarPrefs(prefs: Prefs): void {
-  escribirJSON(CLAVE_PREFS, prefs);
 }
 
 export function leerProgreso(): Progreso | null {
