@@ -1,0 +1,180 @@
+{
+  "id": "sacar",
+  "titulo": "Sacar mi ClaveÚnica",
+  "bienvenida": "Muy bien. La ClaveÚnica se puede sacar desde el celular, con una videollamada con el Registro Civil. Es gratis. Yo le voy a ir diciendo qué hacer, un paso a la vez. Nunca le voy a pedir su clave.",
+  "requisitos": [
+    "Cédula de identidad vigente y en buen estado",
+    "Un correo electrónico que pueda revisar",
+    "Un celular con cámara y micrófono"
+  ],
+  "inicio": "s0",
+  "pasos": [
+    {
+      "id": "s0",
+      "titulo": "Antes de empezar",
+      "texto": "¿Tiene a mano su cédula, su correo y el celular con cámara?",
+      "pista": "¿Tiene todo lo que se necesita?",
+      "opciones": [
+        { "texto": "Sí, tengo todo", "siguiente": "s1" },
+        { "texto": "Me falta algo", "siguiente": "s-falta" },
+        { "texto": "Prefiero ir a una oficina", "siguiente": "s-oficina" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "s-falta",
+      "titulo": "Si le falta algo",
+      "texto": "Si no tiene correo, un familiar le puede ayudar a crear uno gratis. Si su cédula está vencida, primero debe renovarla en el Registro Civil. También puede hacer el trámite en una oficina.",
+      "pista": "Consiga lo que le falta, o vaya a una oficina.",
+      "opciones": [
+        { "texto": "Ya tengo todo", "siguiente": "s1" },
+        { "texto": "Prefiero ir a una oficina", "siguiente": "s-oficina" },
+        { "texto": "Avisar a un familiar", "siguiente": "ayuda" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "s-oficina",
+      "titulo": "Ir a una oficina",
+      "texto": "Vaya con su cédula a una oficina del Registro Civil o a una sucursal de ChileAtiende. Ahí le entregan su código de activación. Cuando lo tenga, vuelva aquí y le ayudo a activarla.",
+      "pista": "Vaya con su cédula a una oficina.",
+      "opciones": [
+        { "texto": "Ya tengo el código", "siguiente": "s7" },
+        { "texto": "Volver al menú", "siguiente": "menu" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "s1",
+      "titulo": "Entrar al sitio",
+      "texto": "Toque el enlace de abajo. Se va a abrir la página oficial del Registro Civil. Busque «Obtener ClaveÚnica» y toque «Iniciar trámite».",
+      "pista": "¿Qué página había que abrir? Aquí está el enlace por si lo necesita.",
+      "enlace": "https://www.registrocivil.cl",
+      "imagen": "/capturas/sacar-1.png",
+      "imagenAlt": "Página del Registro Civil con el botón «Iniciar trámite» para obtener la ClaveÚnica",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "s2" },
+        { "texto": "No lo encuentro", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "s2",
+      "titulo": "Llenar sus datos",
+      "texto": "En la página, escriba su RUN, el número de documento (está en su cédula), su correo y su celular. Después toque «Ingresar solicitud».",
+      "pista": "¿Qué datos pedía la página? Uno de ellos está en su cédula.",
+      "alerta": "Estos datos van solo en la página oficial, no aquí en el chat.",
+      "imagen": "/capturas/sacar-2.png",
+      "imagenAlt": "Formulario con los recuadros RUN, número de documento, correo y celular",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "s3" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "s3",
+      "titulo": "Elegir día y hora",
+      "texto": "Elija un día y una hora para la videollamada y toque «Agendar». Escoja un momento tranquilo, con buena luz y con su cédula a mano.",
+      "pista": "¿Qué había que elegir ahora?",
+      "imagen": "/capturas/sacar-3.png",
+      "imagenAlt": "Calendario para elegir el día y la hora de la videollamada",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "s4" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "s4",
+      "titulo": "Revisar el correo",
+      "texto": "Abra su correo. Le llegó un mensaje con la confirmación y el enlace de la videollamada. Si no lo ve, revise la carpeta «spam».",
+      "pista": "¿Dónde llegaba el enlace de la videollamada?",
+      "opciones": [
+        { "texto": "Listo, lo encontré", "siguiente": "s5" },
+        { "texto": "No me llegó", "siguiente": "s4-ayuda" }
+      ]
+    },
+    {
+      "id": "s4-ayuda",
+      "titulo": "Si no llegó el correo",
+      "texto": "Espere unos minutos y revise la carpeta «spam». Si no llega, puede que el correo se haya escrito mal. En ese caso, llame al 101.",
+      "pista": "Revise spam y espere un poco.",
+      "opciones": [
+        { "texto": "Ya llegó", "siguiente": "s5" },
+        { "texto": "Necesito ayuda", "siguiente": "ayuda" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "s5",
+      "titulo": "La videollamada",
+      "texto": "El día de la cita, a la hora indicada, toque el enlace del correo. Cuando se lo pidan, muestre su cédula a la cámara. Dura de 10 a 15 minutos.",
+      "pista": "¿Qué tenía que mostrar en la videollamada?",
+      "alerta": "Este trámite es gratis. Nadie le puede cobrar por la videollamada.",
+      "opciones": [
+        { "texto": "Ya hice la videollamada", "siguiente": "s6" },
+        { "texto": "Todavía no es el día", "siguiente": "s-esperar" }
+      ]
+    },
+    {
+      "id": "s-esperar",
+      "titulo": "Mientras llega el día",
+      "texto": "No hay problema. Cuando sea el día de su cita, vuelva a abrir CoMa y toque «Seguir donde quedé». Yo le guardo este paso.",
+      "pista": "Vuelva el día de su cita.",
+      "opciones": [
+        { "texto": "Ya hice la videollamada", "siguiente": "s6" },
+        { "texto": "Volver al menú", "siguiente": "menu" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "s6",
+      "titulo": "Esperar el código",
+      "texto": "Después de la videollamada le llega un correo con su código de activación. Búsquelo en su correo y revise también la carpeta «spam».",
+      "pista": "¿Qué le llegaba por correo después de la videollamada?",
+      "alerta": "El código de activación es solo para usted. No lo comparta con nadie, ni aquí en el chat.",
+      "opciones": [
+        { "texto": "Ya tengo el código", "siguiente": "s7" },
+        { "texto": "No me llegó", "siguiente": "s6-ayuda" }
+      ]
+    },
+    {
+      "id": "s6-ayuda",
+      "titulo": "Si no llegó el código",
+      "texto": "El código puede tardar un poco. Revise la carpeta «spam». Si no llega, llame al 101.",
+      "pista": "Revise spam y espere un poco.",
+      "opciones": [
+        { "texto": "Ya llegó", "siguiente": "s7" },
+        { "texto": "Necesito ayuda", "siguiente": "ayuda" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "s7",
+      "titulo": "Activar la ClaveÚnica",
+      "texto": "Toque el enlace de abajo. Se abre la página oficial para activar la ClaveÚnica. Escriba ahí su RUT y su código de activación.",
+      "pista": "¿Qué página había que abrir para activarla? Aquí está el enlace.",
+      "enlace": "https://claveunica.gob.cl/activar",
+      "imagen": "/capturas/activar-1.png",
+      "imagenAlt": "Página para activar la ClaveÚnica, con recuadros para el RUT y el código de activación",
+      "alerta": "Su RUT y su código van solo en la página oficial.",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "s8" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "s8",
+      "titulo": "Crear su clave",
+      "texto": "Cree su clave: debe tener mayúsculas, minúsculas, números y un símbolo, como @ o #. Escríbala dos veces y guarde. Anótela en un lugar seguro de su casa.",
+      "pista": "¿Qué tenía que llevar la clave?",
+      "alerta": "Su clave no se la dé a nadie, ni por teléfono ni por WhatsApp. Ni siquiera a mí.",
+      "opciones": [
+        { "texto": "¡Listo, ya tengo mi ClaveÚnica!", "siguiente": "fin" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    }
+  ],
+  "cierre": {
+    "guiado": "¡Lo logró! Ya tiene su ClaveÚnica y sabe cómo sacarla. ¿Quiere practicar una vez más, ahora con menos ayuda?",
+    "practica": "¡Excelente! Esta vez lo hizo casi solo: {pistas}. Ya está listo para ayudar a otra persona a sacarla."
+  }
+}

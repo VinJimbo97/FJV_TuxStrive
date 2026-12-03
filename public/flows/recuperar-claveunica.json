@@ -1,0 +1,131 @@
+{
+  "id": "recuperar",
+  "titulo": "Recuperar mi ClaveÚnica",
+  "bienvenida": "No se preocupe, la ClaveÚnica se puede recuperar desde el celular. Yo le voy a ir diciendo qué hacer, un paso a la vez. Nunca le voy a pedir su clave.",
+  "requisitos": [
+    "Tener a mano el correo que usó cuando sacó la ClaveÚnica"
+  ],
+  "inicio": "r0",
+  "pasos": [
+    {
+      "id": "r0",
+      "titulo": "Antes de empezar",
+      "texto": "¿Tiene a mano el correo que usó cuando sacó su ClaveÚnica?",
+      "pista": "¿Tiene su correo a mano?",
+      "opciones": [
+        { "texto": "Sí, lo tengo", "siguiente": "r1" },
+        { "texto": "No sé cuál es", "siguiente": "r-sin-correo" },
+        { "texto": "No tengo correo", "siguiente": "r-sin-correo" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "r1",
+      "titulo": "Entrar al sitio",
+      "texto": "Toque el enlace de abajo. Se va a abrir la página oficial para recuperar la ClaveÚnica. Cuando la vea, vuelva aquí y toque «Listo».",
+      "pista": "¿Se acuerda qué página había que abrir? Aquí está el enlace por si lo necesita.",
+      "enlace": "https://claveunica.gob.cl/restaurar",
+      "imagen": "/capturas/recuperar-1.png",
+      "imagenAlt": "Página oficial para recuperar la ClaveÚnica, con un recuadro para escribir el RUT",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "r2" },
+        { "texto": "No se abrió", "siguiente": "r1-ayuda" }
+      ]
+    },
+    {
+      "id": "r1-ayuda",
+      "titulo": "Si no se abrió",
+      "texto": "Revise que tenga internet. Si sigue sin abrir, puede escribir la dirección: claveunica.gob.cl/restaurar",
+      "pista": "Revise su internet e intente de nuevo.",
+      "enlace": "https://claveunica.gob.cl/restaurar",
+      "opciones": [
+        { "texto": "Ahora sí se abrió", "siguiente": "r2" },
+        { "texto": "Necesito ayuda", "siguiente": "ayuda" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "r2",
+      "titulo": "Escribir su RUT",
+      "texto": "En la página, escriba su RUT en el recuadro y marque «No soy un robot». Su RUT escríbalo solo en la página oficial, no aquí en el chat.",
+      "pista": "¿Qué se escribía primero en la página?",
+      "alerta": "Su RUT va solo en la página oficial.",
+      "imagen": "/capturas/recuperar-2.png",
+      "imagenAlt": "Recuadro del RUT y casilla «No soy un robot» en la página oficial",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "r3" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "r3",
+      "titulo": "Pedir el código",
+      "texto": "Elija la opción para recibir el código por correo electrónico.",
+      "pista": "¿Por dónde le llegaba el código?",
+      "imagen": "/capturas/recuperar-3.png",
+      "imagenAlt": "Opciones para recibir el código, con la opción de correo electrónico marcada",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "r4" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "r4",
+      "titulo": "Buscar el código en el correo",
+      "texto": "Abra su correo. Busque el mensaje de ClaveÚnica (si no está, revise la carpeta «spam»). Copie el código y toque «Recuperar ClaveÚnica».",
+      "pista": "¿Dónde había que buscar el código?",
+      "alerta": "Ese código es solo para usted. No lo comparta con nadie, ni aquí en el chat.",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "r5" },
+        { "texto": "No me llegó el correo", "siguiente": "r4-ayuda" }
+      ]
+    },
+    {
+      "id": "r4-ayuda",
+      "titulo": "Si no llegó el correo",
+      "texto": "Espere unos minutos y revise la carpeta «spam». Si no llega, puede ser que el correo registrado sea otro.",
+      "pista": "Revise spam y espere un poco.",
+      "opciones": [
+        { "texto": "Ya llegó", "siguiente": "r5" },
+        { "texto": "No llega", "siguiente": "r-sin-correo" }
+      ],
+      "cuentaComoPaso": false
+    },
+    {
+      "id": "r5",
+      "titulo": "Escribir RUT y código",
+      "texto": "En la página, escriba de nuevo su RUT y el código que copió.",
+      "pista": "¿Qué dos cosas se escribían ahora?",
+      "opciones": [
+        { "texto": "Listo", "siguiente": "r6" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "r6",
+      "titulo": "Crear la nueva clave",
+      "texto": "Cree su nueva clave: debe tener mayúsculas, minúsculas, números y un símbolo, como @ o #. Escríbala dos veces y guarde. Anótela en un lugar seguro de su casa.",
+      "pista": "¿Qué tenía que llevar la clave nueva?",
+      "alerta": "Su clave nueva no se la dé a nadie, ni por teléfono ni por WhatsApp. Ni siquiera a mí.",
+      "opciones": [
+        { "texto": "¡Listo, la cambié!", "siguiente": "fin" },
+        { "texto": "No me resultó", "siguiente": "ayuda" }
+      ]
+    },
+    {
+      "id": "r-sin-correo",
+      "titulo": "Sin acceso al correo",
+      "texto": "Sin el correo no se puede recuperar en línea. Puede ir a una oficina del Registro Civil o a una sucursal de ChileAtiende con su cédula de identidad. También puede llamar al 101.",
+      "pista": "Sin correo, hay que ir a una oficina con la cédula.",
+      "opciones": [
+        { "texto": "Avisar a un familiar", "siguiente": "ayuda" },
+        { "texto": "Volver al menú", "siguiente": "menu" }
+      ],
+      "cuentaComoPaso": false
+    }
+  ],
+  "cierre": {
+    "guiado": "¡Lo logró! Ya sabe recuperar su ClaveÚnica. ¿Quiere practicar una vez más, ahora con menos ayuda?",
+    "practica": "¡Excelente! Esta vez lo hizo casi solo: {pistas}. Ya está listo para hacerlo cuando lo necesite."
+  }
+}

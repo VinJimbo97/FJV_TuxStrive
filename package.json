@@ -1,0 +1,22 @@
+{
+  "name": "coma",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CoMa (Copiloto Mayor): enseña a personas mayores a sacar y recuperar su ClaveÚnica.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && vite build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vercel/node": "^35.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0"
+  }
+}
